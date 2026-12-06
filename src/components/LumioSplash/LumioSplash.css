@@ -265,3 +265,58 @@
   font-weight: 600;
 }
 
+/* =====================================
+   KEYFRAMES
+===================================== */
+
+@keyframes lumio-l-in {
+  from { opacity: 0; transform: translateY(24px) scale(0.92); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes lumio-receipt-in {
+  from { opacity: 0; transform: translateY(18px) rotate(-6deg); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes lumio-beam-in {
+  from { opacity: 0; transform: scale(0.2); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes lumio-spark-pop {
+  0%   { opacity: 0; transform: scale(0.1) rotate(-45deg); }
+  60%  { opacity: 1; transform: scale(1.3) rotate(15deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+@keyframes lumio-spark-glow {
+  from { opacity: 0; transform: scale(0.2); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes lumio-letter-reveal {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes lumio-fade-in {
+  to { opacity: 1; }
+}
+
+@keyframes lumio-progress {
+  to { width: 100%; }
+}
+
+@keyframes lumio-glow-pulse {
+  0%, 100% { transform: scale(0.9); opacity: 0.6; }
+  50%      { transform: scale(1.1); opacity: 1; }
+}
+
+@keyframes lumio-exit {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
