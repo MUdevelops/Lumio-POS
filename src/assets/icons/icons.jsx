@@ -50,6 +50,15 @@ const icons = {
       <path {...g} d="M12 2.5v1.8M8.8 3.5l1 1.3M15.2 3.5l-1 1.3" />
     </>
   ),
+  "sales-order": (
+    <>
+      <path d="M7 2.5h8l4 4v13a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 5.5 19.5v-15A2 2 0 0 1 7 2.5z" />
+      <path d="M15 2.5v4h4M8.5 8h4" />
+      <path {...g} d="M8.5 12h.8l.8 3.5h4.5l.8-3" />
+      <circle {...g} cx="10.6" cy="17.9" r=".6" />
+      <circle {...g} cx="14" cy="17.9" r=".6" />
+    </>
+  ),
 };
 
 export default icons;
