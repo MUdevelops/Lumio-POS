@@ -1,0 +1,24 @@
+/* =====================================
+   LUMIO POS — CINEMATIC SPLASH SCREEN
+===================================== */
+
+.lumio-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+  cursor: pointer;
+
+  background: #0B1220;
+  color: #ffffff;
+
+  font-family: Inter, Poppins, system-ui, sans-serif;
+
+  animation: lumio-exit 0.4s ease-in 2.6s forwards;
+}
+
