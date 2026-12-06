@@ -141,6 +141,12 @@ const icons = {
       <path {...g} d="M3.5 3.5l17 17" />
     </>
   ),
+  search: (
+    <>
+      <circle cx="10.5" cy="10.5" r="7" />
+      <path {...g} d="M15.8 15.8l5.2 5.2" strokeWidth="2.4" />
+    </>
+  ),
 };
 
 export default icons;
