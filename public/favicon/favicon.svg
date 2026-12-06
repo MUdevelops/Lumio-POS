@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1254 1254" width="512" height="512">
+  <defs>
+    <linearGradient id="stem" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1E7BFF"/><stop offset="1" stop-color="#12C2FF"/></linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0A2EFF"/><stop offset=".55" stop-color="#0A8CFF"/><stop offset="1" stop-color="#00E6FF"/></linearGradient>
+    <linearGradient id="beam" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FFF02A"/><stop offset="1" stop-color="#F59E0B"/></linearGradient>
+    <radialGradient id="star"><stop offset="0" stop-color="#FFF4C2"/><stop offset=".45" stop-color="#FFC933"/><stop offset="1" stop-color="#F59E0B"/></radialGradient>
+  </defs>
+  <rect x="54" y="54" width="1146" height="1146" rx="260" fill="#050B1A" stroke="#0B4DFF" stroke-width="14"/>
+  <path d="M450 322H540L476 706 282 878C268 862 260 840 263 806L333 412C341 358 392 322 450 322Z" fill="url(#stem)"/>
+  <path d="M476 706H875C935 706 975 750 975 805 975 865 925 914 862 914H355C325 914 298 900 282 878Z" fill="url(#bar)"/>
+  <path d="M476 706 282 878C298 900 325 914 355 914H520Z" fill="#0020C8" opacity=".85"/>
+  <path d="M557 404C557 394 565 388 574 388H765C777 388 785 397 783 408L775 487 526 657Z" fill="#F7F8FB"/>
+  <g fill="#050B1A"><circle cx="610" cy="397" r="11"/><circle cx="646" cy="397" r="11"/><circle cx="684" cy="397" r="11"/><circle cx="722" cy="397" r="11"/></g>
+  <rect x="579" y="452" width="160" height="25" rx="12.5" fill="#5B6785"/>
+  <rect x="573" y="503" width="114" height="26" rx="13" fill="#5B6785"/>
+  <path d="M947 392 944 546 538 670Z" fill="url(#beam)" stroke="#050B1A" stroke-width="8" stroke-linejoin="round" paint-order="stroke"/>
+  <path d="M981 272Q990 366 1085 375 990 384 981 478 972 384 878 375 972 366 981 272Z" fill="url(#star)"/>
+</svg>
