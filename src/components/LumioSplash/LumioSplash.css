@@ -355,3 +355,13 @@
   }
 }
 
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .lumio-splash *,
+  .lumio-splash {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
