@@ -1,0 +1,7 @@
+{
+  "name": "lumio-pos",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Lumio POS - offline-first point of sale",
+  "main": "electron/main.js"
+}
