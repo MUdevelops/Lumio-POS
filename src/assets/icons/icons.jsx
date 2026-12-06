@@ -154,6 +154,14 @@ const icons = {
       <path {...g} d="M20.5 20.5h-4a4 4 0 0 1-4-4v-2M10.5 16l2-2 2 2" />
     </>
   ),
+  dashboard: (
+    <>
+      <rect x="3" y="4" width="18" height="12" rx="2" />
+      <path d="M9 20h6M12 16v4M14 8.5h4M14 11.5h4" />
+      <circle cx="8" cy="10" r="3" />
+      <path {...gf} d="M8 10V7a3 3 0 0 1 3 3z" />
+    </>
+  ),
 };
 
 export default icons;
