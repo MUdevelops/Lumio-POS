@@ -185,6 +185,12 @@ const icons = {
       <path {...g} d="M3.5 8.5a9 9 0 0 0-.2 6M20.5 8.5a9 9 0 0 1 .2 6M10.5 20.5a1.6 1.6 0 0 0 3 0" />
     </>
   ),
+  user: (
+    <>
+      <circle cx="12" cy="8" r="4" />
+      <path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1z" />
+    </>
+  ),
 };
 
 export default icons;
