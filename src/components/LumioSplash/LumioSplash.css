@@ -152,3 +152,20 @@
   width: 0.2em;
 }
 
+/* Tagline */
+
+.lumio-tagline {
+  margin-top: 14px;
+
+  color: #8290A7;
+
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 3px;
+
+  opacity: 0;
+
+  animation:
+    lumio-fade-in 0.5s ease 1.9s forwards;
+}
+
