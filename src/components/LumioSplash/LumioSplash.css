@@ -169,3 +169,51 @@
     lumio-fade-in 0.5s ease 1.9s forwards;
 }
 
+/* Loading */
+
+.lumio-loading {
+  width: min(260px, 75vw);
+  margin-top: 55px;
+
+  opacity: 0;
+
+  animation:
+    lumio-fade-in 0.4s ease 2s forwards;
+}
+
+.lumio-progress-track {
+  width: 100%;
+  height: 3px;
+
+  overflow: hidden;
+  border-radius: 20px;
+
+  background: rgba(255, 255, 255, 0.10);
+}
+
+.lumio-progress-fill {
+  width: 0%;
+  height: 100%;
+
+  border-radius: inherit;
+
+  background: #2F6BFF;
+  box-shadow: 0 0 12px rgba(47, 107, 255, 0.8);
+
+  animation:
+    lumio-progress 0.75s cubic-bezier(0.4, 0, 0.2, 1)
+    2.1s forwards;
+}
+
+.lumio-loading-text {
+  margin-top: 14px;
+
+  color: #8996AA;
+
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+
+  text-align: center;
+}
+
