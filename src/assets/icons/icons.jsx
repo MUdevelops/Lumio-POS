@@ -170,6 +170,15 @@ const icons = {
       <path {...g} d="M17.8 16.1h-2a1 1 0 0 0 0 2h1.4a1 1 0 0 1 0 2h-2.1M16.5 14.9v1.2M16.5 20.1v1" strokeWidth="1.3" />
     </>
   ),
+  card: (
+    <>
+      <rect x="2.5" y="5.5" width="19" height="13" rx="2" />
+      <path d="M2.5 9.5h19" />
+      <circle cx="16" cy="15" r="1.8" />
+      <circle {...g} cx="18" cy="15" r="1.8" />
+      <path {...g} d="M5.5 14h3" />
+    </>
+  ),
 };
 
 export default icons;
