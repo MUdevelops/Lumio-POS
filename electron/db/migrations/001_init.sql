@@ -90,3 +90,25 @@ CREATE TRIGGER trg_stock_levels AFTER INSERT ON stock_movements BEGIN
   ON CONFLICT(variant_id) DO UPDATE SET qty = qty + NEW.qty_delta;
 END;
 
+/* ---------- Customers & loyalty ---------- */
+CREATE TABLE customers (
+  id TEXT PRIMARY KEY, name TEXT NOT NULL, phone TEXT, email TEXT, address TEXT, notes TEXT,
+  credit_limit INTEGER NOT NULL DEFAULT 0, active INTEGER NOT NULL DEFAULT 1,
+  created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL, deleted_at INTEGER
+);
+CREATE INDEX idx_customers_phone ON customers(phone);
+CREATE TABLE customer_ledger (                                            -- udhaar: +amount = customer owes, -amount = paid
+  id TEXT PRIMARY KEY, customer_id TEXT NOT NULL REFERENCES customers(id),
+  type TEXT NOT NULL CHECK (type IN ('credit_sale','payment','return','adjustment')),
+  amount INTEGER NOT NULL, ref_type TEXT, ref_id TEXT, note TEXT, user_id TEXT REFERENCES users(id), created_at INTEGER NOT NULL
+);
+CREATE INDEX idx_cust_ledger ON customer_ledger(customer_id, created_at);
+CREATE TABLE loyalty_ledger (
+  id TEXT PRIMARY KEY, customer_id TEXT NOT NULL REFERENCES customers(id),
+  points_delta INTEGER NOT NULL, ref_type TEXT, ref_id TEXT, note TEXT, created_at INTEGER NOT NULL
+);
+CREATE VIEW customer_balances AS
+  SELECT c.id AS customer_id, COALESCE(SUM(l.amount),0) AS balance FROM customers c LEFT JOIN customer_ledger l ON l.customer_id = c.id GROUP BY c.id;
+CREATE VIEW customer_points AS
+  SELECT c.id AS customer_id, COALESCE(SUM(p.points_delta),0) AS points FROM customers c LEFT JOIN loyalty_ledger p ON p.customer_id = c.id GROUP BY c.id;
+
