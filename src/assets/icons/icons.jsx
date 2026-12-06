@@ -147,6 +147,13 @@ const icons = {
       <path {...g} d="M15.8 15.8l5.2 5.2" strokeWidth="2.4" />
     </>
   ),
+  returns: (
+    <>
+      <path d="M2.5 7l5.5-3 5.5 3v7l-5.5 3-5.5-3z" />
+      <path d="M2.5 7L8 10l5.5-3M8 10v7" />
+      <path {...g} d="M20.5 20.5h-4a4 4 0 0 1-4-4v-2M10.5 16l2-2 2 2" />
+    </>
+  ),
 };
 
 export default icons;
