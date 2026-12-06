@@ -162,6 +162,14 @@ const icons = {
       <path {...gf} d="M8 10V7a3 3 0 0 1 3 3z" />
     </>
   ),
+  invoice: (
+    <>
+      <path d="M7 2.5h8l4 4v13a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 5.5 19.5v-15A2 2 0 0 1 7 2.5z" />
+      <path d="M15 2.5v4h4M8.5 8h4M8.5 11.5h3" />
+      <circle {...g} cx="16.5" cy="17.5" r="3.8" />
+      <path {...g} d="M17.8 16.1h-2a1 1 0 0 0 0 2h1.4a1 1 0 0 1 0 2h-2.1M16.5 14.9v1.2M16.5 20.1v1" strokeWidth="1.3" />
+    </>
+  ),
 };
 
 export default icons;
