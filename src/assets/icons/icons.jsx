@@ -104,6 +104,15 @@ const icons = {
       <circle {...g} cx="13.3" cy="14.7" r=".9" />
     </>
   ),
+  "tax-report": (
+    <>
+      <path d="M7 2.5h8l4 4v13a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 5.5 19.5v-15A2 2 0 0 1 7 2.5z" />
+      <path d="M15 2.5v4h4M8.5 19h7" />
+      <path {...g} d="M14.5 10.5l-5 6" />
+      <circle {...g} cx="9.8" cy="11" r="1" />
+      <circle {...g} cx="14.2" cy="16" r="1" />
+    </>
+  ),
 };
 
 export default icons;
