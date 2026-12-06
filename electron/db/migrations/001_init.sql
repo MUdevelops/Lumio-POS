@@ -61,3 +61,17 @@ CREATE TABLE products (
   created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL, deleted_at INTEGER
 );
 -- Every product has >= 1 variant (a "default" one). Variants are what get sold and stocked.
+CREATE TABLE product_variants (
+  id TEXT PRIMARY KEY, product_id TEXT NOT NULL REFERENCES products(id),
+  name TEXT, sku TEXT UNIQUE, barcode TEXT UNIQUE, attributes TEXT,       -- JSON {size:"L",color:"Red"}
+  cost INTEGER NOT NULL DEFAULT 0, price INTEGER NOT NULL DEFAULT 0,
+  min_stock REAL NOT NULL DEFAULT 0, is_default INTEGER NOT NULL DEFAULT 0, active INTEGER NOT NULL DEFAULT 1,
+  created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL, deleted_at INTEGER
+);
+CREATE INDEX idx_variants_product ON product_variants(product_id);
+CREATE TABLE stock_batches (                                              -- only used when track_expiry = 1
+  id TEXT PRIMARY KEY, variant_id TEXT NOT NULL REFERENCES product_variants(id),
+  batch_no TEXT, expiry_date TEXT, qty REAL NOT NULL DEFAULT 0, cost INTEGER NOT NULL DEFAULT 0, created_at INTEGER NOT NULL
+);
+CREATE INDEX idx_batches_expiry ON stock_batches(expiry_date);
+
