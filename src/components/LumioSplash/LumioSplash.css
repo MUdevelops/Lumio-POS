@@ -117,3 +117,38 @@
   animation: lumio-spark-pop 0.55s ease-out 1.4s forwards;
 }
 
+/* Wordmark */
+
+.lumio-wordmark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-top: 20px;
+
+  font-size: clamp(36px, 6vw, 54px);
+  font-weight: 750;
+  letter-spacing: -2px;
+  line-height: 1.1;
+}
+
+.lumio-letter {
+  opacity: 0;
+  transform: translateY(14px);
+
+  animation:
+    lumio-letter-reveal 0.4s ease forwards;
+}
+
+.lumio-letter:nth-child(-n+5) {
+  color: #ffffff;
+}
+
+.lumio-letter:nth-child(n+7) {
+  color: #2F6BFF;
+}
+
+.lumio-space {
+  width: 0.2em;
+}
+
