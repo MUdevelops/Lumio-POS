@@ -29,3 +29,19 @@ CREATE TABLE receipt_templates (
 );
 CREATE TABLE counters (key TEXT PRIMARY KEY, value INTEGER NOT NULL);  -- receipt_no, po_no… (incremented in-transaction)
 
+/* ---------- Auth & staff ---------- */
+CREATE TABLE users (
+  id TEXT PRIMARY KEY, name TEXT NOT NULL, username TEXT NOT NULL UNIQUE,
+  role TEXT NOT NULL CHECK (role IN ('admin','manager','cashier')),
+  pin_hash TEXT NOT NULL, pin_salt TEXT NOT NULL,
+  failed_attempts INTEGER NOT NULL DEFAULT 0, locked_until INTEGER,
+  active INTEGER NOT NULL DEFAULT 1, last_login_at INTEGER,
+  created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL, deleted_at INTEGER
+);
+CREATE TABLE role_permissions (role TEXT NOT NULL, permission TEXT NOT NULL, PRIMARY KEY (role, permission));
+CREATE TABLE user_permission_overrides (user_id TEXT NOT NULL REFERENCES users(id), permission TEXT NOT NULL, allowed INTEGER NOT NULL, PRIMARY KEY (user_id, permission));
+CREATE TABLE audit_log (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, user_id TEXT REFERENCES users(id), action TEXT NOT NULL,
+  entity TEXT, entity_id TEXT, details TEXT, created_at INTEGER NOT NULL
+);
+
