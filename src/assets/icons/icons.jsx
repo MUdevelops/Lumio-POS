@@ -59,6 +59,12 @@ const icons = {
       <circle {...g} cx="14" cy="17.9" r=".6" />
     </>
   ),
+  growth: (
+    <>
+      <path d="M3 15h3v5H3zM8.5 12h3v8h-3zM14 13h3v7h-3zM19.5 9h3v11h-3z" />
+      <path {...g} d="M2.5 10.5L7 6.5l3 3L17 3M13.5 3H17v3.5" />
+    </>
+  ),
 };
 
 export default icons;
