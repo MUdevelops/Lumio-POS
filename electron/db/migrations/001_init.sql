@@ -179,3 +179,15 @@ CREATE TABLE payments (                                                   -- spl
 );
 CREATE INDEX idx_payments_sale ON payments(sale_id);
 
+/* ---------- Backup & sync ---------- */
+CREATE TABLE backups_log (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT NOT NULL CHECK (kind IN ('auto','manual','pre-migration','cloud')),
+  path TEXT NOT NULL, size_bytes INTEGER, status TEXT NOT NULL, created_at INTEGER NOT NULL
+);
+CREATE TABLE sync_outbox (                                                -- optional cloud sync queue
+  id INTEGER PRIMARY KEY AUTOINCREMENT, entity TEXT NOT NULL, entity_id TEXT NOT NULL,
+  op TEXT NOT NULL CHECK (op IN ('upsert','delete')), payload TEXT, attempts INTEGER NOT NULL DEFAULT 0,
+  created_at INTEGER NOT NULL, synced_at INTEGER
+);
+CREATE INDEX idx_outbox_pending ON sync_outbox(synced_at) WHERE synced_at IS NULL;
+CREATE TABLE sync_state (key TEXT PRIMARY KEY, value TEXT);
