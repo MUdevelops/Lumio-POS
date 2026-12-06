@@ -19,3 +19,12 @@ Offline-first point-of-sale and business management app for Windows. Works fully
 React + Vite, Electron, SQLite (better-sqlite3), Zustand, React Router.
 Brand colors: navy `#0B1220`, blue `#2F6BFF`, gold `#FFC933`.
 
+## Getting started
+
+```bash
+npm install
+npm run test:db   # applies the schema to an in-memory database
+npm run dev       # Vite + Electron
+npm run pack      # build the Windows installer
+```
+
