@@ -1,0 +1,13 @@
+node_modules/
+dist/
+release/
+out/
+*.log
+.env
+.env.*
+.DS_Store
+Thumbs.db
+coverage/
+*.db
+*.db-wal
+*.db-shm
