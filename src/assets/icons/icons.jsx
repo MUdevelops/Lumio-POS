@@ -73,6 +73,13 @@ const icons = {
       <path {...g} d="M18.8 15.6h-2a1 1 0 0 0 0 2h1.4a1 1 0 0 1 0 2h-2.1M17.5 14.4v1.2M17.5 19.6v1" strokeWidth="1.3" />
     </>
   ),
+  register: (
+    <>
+      <path d="M8 2.5h8v4H8zM12 6.5v4" />
+      <path d="M4 21h16v-5H4zM6 16l1.5-5.5h9L18 16" />
+      <path {...g} d="M10 4.5h4M9 13.5h.01M12 13.5h.01M15 13.5h.01M10 18.5h4" />
+    </>
+  ),
 };
 
 export default icons;
