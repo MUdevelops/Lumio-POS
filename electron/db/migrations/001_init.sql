@@ -137,3 +137,16 @@ CREATE TABLE supplier_ledger (                                            -- +am
 );
 CREATE INDEX idx_sup_ledger ON supplier_ledger(supplier_id, created_at);
 
+/* ---------- Cash register ---------- */
+CREATE TABLE shifts (
+  id TEXT PRIMARY KEY, opened_by TEXT NOT NULL REFERENCES users(id), opened_at INTEGER NOT NULL, opening_cash INTEGER NOT NULL DEFAULT 0,
+  closed_by TEXT REFERENCES users(id), closed_at INTEGER, expected_cash INTEGER, counted_cash INTEGER, difference INTEGER,
+  status TEXT NOT NULL DEFAULT 'open' CHECK (status IN ('open','closed')), note TEXT
+);
+CREATE UNIQUE INDEX idx_one_open_shift ON shifts(status) WHERE status = 'open';   -- one open register at a time
+CREATE TABLE cash_movements (
+  id TEXT PRIMARY KEY, shift_id TEXT NOT NULL REFERENCES shifts(id),
+  type TEXT NOT NULL CHECK (type IN ('expense','cash_in','cash_out')),
+  amount INTEGER NOT NULL, category TEXT, note TEXT, user_id TEXT REFERENCES users(id), created_at INTEGER NOT NULL
+);
+
