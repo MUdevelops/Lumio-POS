@@ -45,3 +45,19 @@ CREATE TABLE audit_log (
   entity TEXT, entity_id TEXT, details TEXT, created_at INTEGER NOT NULL
 );
 
+/* ---------- Catalog ---------- */
+CREATE TABLE categories (
+  id TEXT PRIMARY KEY, parent_id TEXT REFERENCES categories(id), name TEXT NOT NULL,
+  color TEXT, sort INTEGER NOT NULL DEFAULT 0, active INTEGER NOT NULL DEFAULT 1,
+  created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL, deleted_at INTEGER
+);
+CREATE TABLE products (
+  id TEXT PRIMARY KEY, category_id TEXT REFERENCES categories(id), name TEXT NOT NULL,
+  kind TEXT NOT NULL DEFAULT 'item' CHECK (kind IN ('item','service')),   -- salon services = no stock
+  unit TEXT NOT NULL DEFAULT 'pcs', tax_rate_id TEXT REFERENCES tax_rates(id),
+  track_stock INTEGER NOT NULL DEFAULT 1, track_expiry INTEGER NOT NULL DEFAULT 0,
+  has_variants INTEGER NOT NULL DEFAULT 0, image_path TEXT, description TEXT,
+  active INTEGER NOT NULL DEFAULT 1,
+  created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL, deleted_at INTEGER
+);
+-- Every product has >= 1 variant (a "default" one). Variants are what get sold and stocked.
