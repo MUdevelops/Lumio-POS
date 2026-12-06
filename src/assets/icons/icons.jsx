@@ -26,6 +26,13 @@ const icons = {
       <path {...g} d="M10 5l3-1.6" />
     </>
   ),
+  warehouse: (
+    <>
+      <path d="M3 21V9l9-6 9 6v12" />
+      <path d="M7 21v-9h10v9" />
+      <path {...g} d="M10 21v-4.5h4V21M11.3 14.5h1.4" />
+    </>
+  ),
 };
 
 export default icons;
