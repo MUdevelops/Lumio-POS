@@ -112,3 +112,8 @@ CREATE VIEW customer_balances AS
 CREATE VIEW customer_points AS
   SELECT c.id AS customer_id, COALESCE(SUM(p.points_delta),0) AS points FROM customers c LEFT JOIN loyalty_ledger p ON p.customer_id = c.id GROUP BY c.id;
 
+/* ---------- Suppliers & purchasing ---------- */
+CREATE TABLE suppliers (
+  id TEXT PRIMARY KEY, name TEXT NOT NULL, contact_name TEXT, phone TEXT, email TEXT, address TEXT, notes TEXT,
+  active INTEGER NOT NULL DEFAULT 1, created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL, deleted_at INTEGER
+);
