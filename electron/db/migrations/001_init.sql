@@ -117,3 +117,23 @@ CREATE TABLE suppliers (
   id TEXT PRIMARY KEY, name TEXT NOT NULL, contact_name TEXT, phone TEXT, email TEXT, address TEXT, notes TEXT,
   active INTEGER NOT NULL DEFAULT 1, created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL, deleted_at INTEGER
 );
+CREATE TABLE purchase_orders (
+  id TEXT PRIMARY KEY, po_no TEXT NOT NULL UNIQUE, supplier_id TEXT NOT NULL REFERENCES suppliers(id),
+  status TEXT NOT NULL DEFAULT 'draft' CHECK (status IN ('draft','ordered','partial','received','cancelled')),
+  ordered_at INTEGER, expected_at INTEGER, received_at INTEGER,
+  subtotal INTEGER NOT NULL DEFAULT 0, tax_total INTEGER NOT NULL DEFAULT 0, total INTEGER NOT NULL DEFAULT 0,
+  note TEXT, user_id TEXT REFERENCES users(id), created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL
+);
+CREATE TABLE purchase_order_items (
+  id TEXT PRIMARY KEY, po_id TEXT NOT NULL REFERENCES purchase_orders(id) ON DELETE CASCADE,
+  variant_id TEXT NOT NULL REFERENCES product_variants(id),
+  qty_ordered REAL NOT NULL, qty_received REAL NOT NULL DEFAULT 0, unit_cost INTEGER NOT NULL,
+  batch_no TEXT, expiry_date TEXT
+);
+CREATE TABLE supplier_ledger (                                            -- +amount = we owe supplier, -amount = we paid
+  id TEXT PRIMARY KEY, supplier_id TEXT NOT NULL REFERENCES suppliers(id),
+  type TEXT NOT NULL CHECK (type IN ('purchase','payment','return','adjustment')),
+  amount INTEGER NOT NULL, method TEXT, ref_type TEXT, ref_id TEXT, note TEXT, user_id TEXT REFERENCES users(id), created_at INTEGER NOT NULL
+);
+CREATE INDEX idx_sup_ledger ON supplier_ledger(supplier_id, created_at);
+
