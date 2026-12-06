@@ -179,6 +179,12 @@ const icons = {
       <path {...g} d="M5.5 14h3" />
     </>
   ),
+  notifications: (
+    <>
+      <path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z" />
+      <path {...g} d="M3.5 8.5a9 9 0 0 0-.2 6M20.5 8.5a9 9 0 0 1 .2 6M10.5 20.5a1.6 1.6 0 0 0 3 0" />
+    </>
+  ),
 };
 
 export default icons;
