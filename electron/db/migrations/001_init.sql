@@ -75,3 +75,18 @@ CREATE TABLE stock_batches (                                              -- onl
 );
 CREATE INDEX idx_batches_expiry ON stock_batches(expiry_date);
 
+/* ---------- Stock ledger (source of truth) + cached levels ---------- */
+CREATE TABLE stock_movements (
+  id TEXT PRIMARY KEY, variant_id TEXT NOT NULL REFERENCES product_variants(id),
+  batch_id TEXT REFERENCES stock_batches(id),
+  type TEXT NOT NULL CHECK (type IN ('opening','purchase','sale','return_in','return_out','adjustment','wastage')),
+  qty_delta REAL NOT NULL, unit_cost INTEGER, ref_type TEXT, ref_id TEXT, note TEXT,
+  user_id TEXT REFERENCES users(id), created_at INTEGER NOT NULL
+);
+CREATE INDEX idx_movements_variant ON stock_movements(variant_id, created_at);
+CREATE TABLE stock_levels (variant_id TEXT PRIMARY KEY REFERENCES product_variants(id), qty REAL NOT NULL DEFAULT 0);
+CREATE TRIGGER trg_stock_levels AFTER INSERT ON stock_movements BEGIN
+  INSERT INTO stock_levels (variant_id, qty) VALUES (NEW.variant_id, NEW.qty_delta)
+  ON CONFLICT(variant_id) DO UPDATE SET qty = qty + NEW.qty_delta;
+END;
+
