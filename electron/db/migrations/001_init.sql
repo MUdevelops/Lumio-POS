@@ -150,3 +150,16 @@ CREATE TABLE cash_movements (
   amount INTEGER NOT NULL, category TEXT, note TEXT, user_id TEXT REFERENCES users(id), created_at INTEGER NOT NULL
 );
 
+/* ---------- Sales ---------- */
+CREATE TABLE sales (
+  id TEXT PRIMARY KEY, receipt_no TEXT UNIQUE,                              -- assigned on completion
+  type TEXT NOT NULL DEFAULT 'sale' CHECK (type IN ('sale','return')),
+  status TEXT NOT NULL DEFAULT 'completed' CHECK (status IN ('held','completed','voided')),
+  original_sale_id TEXT REFERENCES sales(id),                               -- for returns
+  shift_id TEXT REFERENCES shifts(id), customer_id TEXT REFERENCES customers(id), user_id TEXT NOT NULL REFERENCES users(id),
+  subtotal INTEGER NOT NULL DEFAULT 0, discount_total INTEGER NOT NULL DEFAULT 0,
+  tax_total INTEGER NOT NULL DEFAULT 0, total INTEGER NOT NULL DEFAULT 0,
+  paid_total INTEGER NOT NULL DEFAULT 0, change_due INTEGER NOT NULL DEFAULT 0,
+  hold_label TEXT, note TEXT, created_at INTEGER NOT NULL, completed_at INTEGER
+);
+CREATE INDEX idx_sales_date ON sales(completed_at); CREATE INDEX idx_sales_customer ON sales(customer_id); CREATE INDEX idx_sales_status ON sales(status);
