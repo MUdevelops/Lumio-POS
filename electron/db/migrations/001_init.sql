@@ -163,3 +163,19 @@ CREATE TABLE sales (
   hold_label TEXT, note TEXT, created_at INTEGER NOT NULL, completed_at INTEGER
 );
 CREATE INDEX idx_sales_date ON sales(completed_at); CREATE INDEX idx_sales_customer ON sales(customer_id); CREATE INDEX idx_sales_status ON sales(status);
+CREATE TABLE sale_items (
+  id TEXT PRIMARY KEY, sale_id TEXT NOT NULL REFERENCES sales(id) ON DELETE CASCADE,
+  variant_id TEXT NOT NULL REFERENCES product_variants(id), batch_id TEXT REFERENCES stock_batches(id),
+  name TEXT NOT NULL, sku TEXT,                                             -- snapshots, receipts never change retroactively
+  qty REAL NOT NULL, unit_price INTEGER NOT NULL, unit_cost INTEGER NOT NULL DEFAULT 0,
+  discount INTEGER NOT NULL DEFAULT 0, tax_rate_bp INTEGER NOT NULL DEFAULT 0, tax_amount INTEGER NOT NULL DEFAULT 0,
+  line_total INTEGER NOT NULL
+);
+CREATE INDEX idx_sale_items_sale ON sale_items(sale_id); CREATE INDEX idx_sale_items_variant ON sale_items(variant_id);
+CREATE TABLE payments (                                                   -- split payments = multiple rows
+  id TEXT PRIMARY KEY, sale_id TEXT NOT NULL REFERENCES sales(id) ON DELETE CASCADE,
+  method TEXT NOT NULL CHECK (method IN ('cash','card','credit','other')),
+  amount INTEGER NOT NULL, reference TEXT, created_at INTEGER NOT NULL
+);
+CREATE INDEX idx_payments_sale ON payments(sale_id);
+
