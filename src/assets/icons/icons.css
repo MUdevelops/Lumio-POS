@@ -1,0 +1,8 @@
+:root {
+  --lumio-navy: #0B1220;
+  --lumio-blue: #2F6BFF;
+  --lumio-gold: #FFC933;
+}
+
+.lumio-icon { flex-shrink: 0; vertical-align: middle; }
+.lumio-icon--brand { color: var(--lumio-blue); }
