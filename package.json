@@ -4,6 +4,15 @@
   "private": true,
   "description": "Lumio POS - offline-first point of sale",
   "main": "electron/main.js",
+  "scripts": {
+    "dev": "concurrently -k \"vite\" \"wait-on http://localhost:5173 && cross-env LUMIO_DEV=1 electron .\"",
+    "dev:web": "vite",
+    "build": "vite build",
+    "pack": "npm run build && electron-builder --win",
+    "rebuild": "electron-rebuild -f -w better-sqlite3",
+    "postinstall": "electron-builder install-app-deps",
+    "test:db": "node electron/db/test-migrate.mjs"
+  },
   "dependencies": {
     "better-sqlite3": "^12.4.1",
     "react": "^18.3.1",
