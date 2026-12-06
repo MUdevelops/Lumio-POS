@@ -65,6 +65,14 @@ const icons = {
       <path {...g} d="M2.5 10.5L7 6.5l3 3L17 3M13.5 3H17v3.5" />
     </>
   ),
+  wallet: (
+    <>
+      <path d="M3 7l12-3 1 3" />
+      <path d="M3 7v11a2 2 0 0 0 2 2h8M3 7h14a2 2 0 0 1 2 2v2" />
+      <circle {...g} cx="17.5" cy="17" r="3.8" />
+      <path {...g} d="M18.8 15.6h-2a1 1 0 0 0 0 2h1.4a1 1 0 0 1 0 2h-2.1M17.5 14.4v1.2M17.5 19.6v1" strokeWidth="1.3" />
+    </>
+  ),
 };
 
 export default icons;
