@@ -14,3 +14,8 @@ Offline-first point-of-sale and business management app for Windows. Works fully
 - Staff roles (admin, manager, cashier) with PIN login
 - Business presets: retail, restaurant, pharmacy, salon
 
+## Tech stack
+
+React + Vite, Electron, SQLite (better-sqlite3), Zustand, React Router.
+Brand colors: navy `#0B1220`, blue `#2F6BFF`, gold `#FFC933`.
+
