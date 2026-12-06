@@ -33,6 +33,15 @@ const icons = {
       <path {...g} d="M10 21v-4.5h4V21M11.3 14.5h1.4" />
     </>
   ),
+  customers: (
+    <>
+      <circle cx="12" cy="6.5" r="2.6" />
+      <circle cx="4.8" cy="9" r="2" />
+      <circle cx="19.2" cy="9" r="2" />
+      <path d="M1.5 17.5v-1a3 3 0 0 1 3-3M22.5 17.5v-1a3 3 0 0 0-3-3" />
+      <path {...gf} d="M8 20v-2.5a4 4 0 0 1 8 0V20z" />
+    </>
+  ),
 };
 
 export default icons;
