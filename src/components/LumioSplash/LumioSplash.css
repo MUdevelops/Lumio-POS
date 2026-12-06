@@ -71,3 +71,49 @@
   padding: 24px;
 }
 
+/* Logo (real mark, see assets/logo/LumioMark.jsx) */
+
+.lumio-logo {
+  width: 150px;
+  height: 120px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lumio-mark {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.lumio-mark-l,
+.lumio-mark-receipt,
+.lumio-mark-beam,
+.lumio-mark-spark {
+  opacity: 0;
+  transform-box: fill-box;
+}
+
+.lumio-mark-l {
+  transform-origin: 50% 100%;
+  animation: lumio-l-in 0.7s cubic-bezier(0.65, 0, 0.35, 1) 0.35s forwards;
+}
+
+.lumio-mark-receipt {
+  transform-origin: 50% 100%;
+  animation: lumio-receipt-in 0.45s ease-out 0.95s forwards;
+}
+
+.lumio-mark-beam {
+  transform-origin: 0% 100%;
+  animation: lumio-beam-in 0.45s ease-out 1.2s forwards;
+}
+
+.lumio-mark-spark {
+  transform-origin: center;
+  filter: drop-shadow(0 0 14px rgba(255, 201, 51, 0.7));
+  animation: lumio-spark-pop 0.55s ease-out 1.4s forwards;
+}
+
