@@ -95,6 +95,15 @@ const icons = {
       <path {...g} d="M8.5 6.2h4M9 17.2h6" />
     </>
   ),
+  discount: (
+    <>
+      <path d="M3 12.5V4.5A1.5 1.5 0 0 1 4.5 3h8l8.5 8.5a1.5 1.5 0 0 1 0 2.1l-6.8 6.8a1.5 1.5 0 0 1-2.1 0z" />
+      <circle cx="7.5" cy="7.5" r="1.2" />
+      <path {...g} d="M9 15l5-5" />
+      <circle {...g} cx="9.7" cy="10.3" r=".9" />
+      <circle {...g} cx="13.3" cy="14.7" r=".9" />
+    </>
+  ),
 };
 
 export default icons;
