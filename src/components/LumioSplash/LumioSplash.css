@@ -320,3 +320,38 @@
   }
 }
 
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 600px) {
+  .lumio-logo {
+    width: 125px;
+    height: 100px;
+  }
+
+  .lumio-wordmark {
+    font-size: 38px;
+  }
+
+  .lumio-tagline {
+    font-size: 8px;
+    letter-spacing: 2px;
+  }
+
+  .lumio-loading {
+    margin-top: 42px;
+  }
+
+  .lumio-skip {
+    right: 18px;
+    bottom: 20px;
+  }
+
+  .lumio-copyright {
+    left: 18px;
+    bottom: 28px;
+    font-size: 8px;
+  }
+}
+
