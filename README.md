@@ -28,3 +28,13 @@ npm run dev       # Vite + Electron
 npm run pack      # build the Windows installer
 ```
 
+## Project structure
+
+```
+electron/     main process, IPC, SQLite connection, migrations, backups
+src/          React app (features, core utilities, assets)
+public/       favicons and web manifest
+build/        Windows installer icons
+```
+
+Money is stored as integer minor units, stock is an append-only ledger, and the database runs in WAL mode with `synchronous = FULL` plus automatic backups, so a crash or power cut does not lose committed sales.
