@@ -87,6 +87,14 @@ const icons = {
       <path {...g} d="M17 6h4M16.5 9l3.5 1.5M16.5 3l3.5-1.5" />
     </>
   ),
+  printer: (
+    <>
+      <path d="M6 9V3.5h12V9" />
+      <path d="M6 17H4.5A1.5 1.5 0 0 1 3 15.5v-5A1.5 1.5 0 0 1 4.5 9h15a1.5 1.5 0 0 1 1.5 1.5v5a1.5 1.5 0 0 1-1.5 1.5H18" />
+      <path d="M6 14h12v6.5H6z" />
+      <path {...g} d="M8.5 6.2h4M9 17.2h6" />
+    </>
+  ),
 };
 
 export default icons;
