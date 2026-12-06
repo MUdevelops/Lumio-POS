@@ -29,5 +29,25 @@
     "vite": "^5.4.11",
     "wait-on": "^8.0.1",
     "@electron/rebuild": "^3.7.1"
+  },
+  "build": {
+    "appId": "com.lumio.pos",
+    "productName": "Lumio POS",
+    "files": [
+      "dist/**",
+      "electron/**",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "**/*.node"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
   }
 }
