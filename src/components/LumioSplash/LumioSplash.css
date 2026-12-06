@@ -217,3 +217,37 @@
   text-align: center;
 }
 
+/* Skip */
+
+.lumio-skip {
+  position: absolute;
+  right: 32px;
+  bottom: 30px;
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 30px;
+
+  padding: 9px 16px;
+
+  background: rgba(255, 255, 255, 0.04);
+  color: #AAB5C6;
+
+  font: inherit;
+  font-size: 12px;
+
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+.lumio-skip:hover {
+  color: #ffffff;
+  border-color: #2F6BFF;
+  background: rgba(47, 107, 255, 0.12);
+}
+
+.lumio-skip span {
+  margin-left: 5px;
+  color: #FFC933;
+}
+
