@@ -4,6 +4,7 @@ const { dataDir, openDb, closeDb } = require("./db/connection");
 const { migrate } = require("./db/migrate");
 const { backupNow, scheduleBackups } = require("./db/backup");
 const { registerIpc } = require("./ipc");
+const { ensureDefaults } = require("./db/seed");
 
 const isDev = !!process.env.LUMIO_DEV;
 let win;
@@ -43,6 +44,7 @@ else {
     const db = openDb(dir);
     // snapshot before upgrading an existing database
     migrate(db, undefined, () => backupNow(db, dir, "pre-migration"));
+    ensureDefaults(db);
     registerIpc({ dir });
     backupTimer = scheduleBackups(db, dir, 6);
     createWindow();

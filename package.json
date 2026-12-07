@@ -11,7 +11,9 @@
     "pack": "npm run build && electron-builder --win",
     "rebuild": "electron-rebuild -f -w better-sqlite3",
     "postinstall": "electron-builder install-app-deps",
-    "test:db": "node electron/db/test-migrate.mjs"
+    "test:db": "node electron/db/test-migrate.mjs",
+    "test:auth": "node electron/db/test-auth.mjs",
+    "test": "npm run test:db && npm run test:auth"
   },
   "dependencies": {
     "better-sqlite3": "^12.4.1",
