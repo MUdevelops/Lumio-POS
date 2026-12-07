@@ -1,0 +1,28 @@
+.shell { height: 100%; display: grid; grid-template-columns: 220px 1fr; grid-template-rows: 56px 1fr; grid-template-areas: "side top" "side main"; }
+.side { grid-area: side; background: var(--navy-2); border-right: 1px solid var(--line); display: flex; flex-direction: column; padding: 14px 10px; gap: 4px; }
+.brand { display: flex; align-items: center; gap: 8px; padding: 4px 8px 16px; font-weight: 800; font-size: 18px; letter-spacing: -.5px; }
+.brand span { color: var(--blue); }
+.nav-link { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; color: var(--muted); text-decoration: none; font-weight: 600; font-size: 14px; }
+.nav-link .lumio-icon { color: var(--muted); }
+.nav-link:hover { background: rgba(255,255,255,.04); color: var(--text); }
+.nav-link.active { background: rgba(47,107,255,.16); color: #fff; }
+.nav-link.active .lumio-icon { color: var(--blue); }
+.side-foot { margin-top: auto; font-size: 11px; color: var(--muted); padding: 8px; }
+.top { grid-area: top; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; border-bottom: 1px solid var(--line); background: var(--navy); }
+.top .biz { font-weight: 700; display: flex; gap: 10px; align-items: center; }
+.top .right { display: flex; align-items: center; gap: 14px; }
+.net { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+.net.online { color: var(--ok); }
+.user-chip { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.user-chip small { color: var(--muted); display: block; line-height: 1; }
+.main { grid-area: main; overflow: auto; padding: 24px; }
+.page-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+.page-head h1 { margin: 0; font-size: 22px; }
+.placeholder { display: grid; place-items: center; height: 60%; text-align: center; color: var(--muted); gap: 8px; }
+.placeholder h2 { color: var(--text); margin: 0; }
+.grid-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+.step-list { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 8px; }
+.step-list li { display: flex; align-items: center; gap: 10px; color: var(--muted); }
+.step-list li.done { color: var(--text); }
+.step-list li.done::before { content: "✓"; color: var(--gold); font-weight: 700; }
+.step-list li:not(.done)::before { content: "○"; }
